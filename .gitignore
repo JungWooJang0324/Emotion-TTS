@@ -1,0 +1,36 @@
+# OS/Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+.venv_arm/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Caches
+.cache/
+model_cache/
+
+# HiFi-GAN artifacts (keep pretrained folder)
+hifi-gan/generated_files*/
+hifi-gan/hifigan_output.wav
+
+# Logs
+*.log
+
+# Env
+.env
+.env.*
+
+# Misc
+*.tmp
+*.bak
+
