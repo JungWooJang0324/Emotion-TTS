@@ -74,52 +74,13 @@ python app.py hifi
 - `fastspeech2_model.py`: `TFAutoModel.from_pretrained("tensorspeech/tts-fastspeech2-kss-ko")`
 - `tf_vocoder.py`: `TFAutoModel.from_pretrained("tensorspeech/tts-mb_melgan-kss-ko")`
 
-### 📊 데이터 로더 (`dataset_loader.py`)
-- **`EmotionSpeechDataset`**: AIHub/KEMDy 데이터셋 로드
-- CSV 형식: `file`, `text`, `emotion` 컬럼 필요
+## 🔜 추후 구현 예정 (Training / Evaluation / Emotion)
 
-### 🧠 감정 모델 (`models_emotion.py`)
-- **`EmotionClassifier`**: Mel-spectrogram에서 감정 분류
-- **`EmotionEncoder`**: TTS에서 감정 조건부 생성
-
-## 📝 사용 예시
-
-### 기본 사용법
-
-```python
-from utils_audio import plot_mel, wav_to_mel
-from dataset_loader import EmotionSpeechDataset
-from models_emotion import EmotionClassifier
-
-# 1. 데이터셋 로드
-dataset = EmotionSpeechDataset("path/to/data", "metadata.csv")
-
-# 2. 오디오 처리
-import librosa
-wav, sr = librosa.load("audio.wav", sr=22050)
-mel = wav_to_mel(wav)
-plot_mel(mel)
-
-# 3. 감정 분류
-classifier = EmotionClassifier()
-emotion_logits = classifier(torch.tensor(mel).unsqueeze(0))
-```
-
-### 노트북 사용법
-
-1. **1_text_to_mel.ipynb**: 텍스트를 입력하여 mel-spectrogram 생성
-2. **2_mel_to_waveform.ipynb**: mel-spectrogram을 waveform으로 변환
-
-## 🔧 설정 및 커스터마이징
-
-### 모델 경로 설정
-각 노트북에서 모델 경로를 실제 학습된 가중치 경로로 수정하세요:
-
-```python
-# 예시: FastSpeech2 모델 로드
-model_path = "path/to/your/fastspeech2_model.pth"
-model.load_state_dict(torch.load(model_path))
-```
+- 데이터 로더/전처리(KSS/AIHub 포맷)
+- FastSpeech2 학습/평가 스크립트(TensorFlowTTS 기반)
+- 보코더 학습(선택, 기본은 사전학습 보코더 고정)
+- 감정 분류/프롬프트 기반 합성(속도·에너지·f0 프리셋)
+- 정량/정성 평가(MCD, f0 RMSE, 샘플/MOS 템플릿)
 
 ### 데이터셋 형식
 CSV 파일은 다음 컬럼을 포함해야 합니다:
